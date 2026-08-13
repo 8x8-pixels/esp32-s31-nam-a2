@@ -1,0 +1,63 @@
+# ESP-IDF SDK configuration defaults.
+# Modify with: idf.py menuconfig
+
+# Target chip. Requires an ESP-IDF that knows esp32s31, which as of this
+# writing means master with `--preview set-target`. See README, Requirements.
+CONFIG_IDF_TARGET="esp32s31"
+
+# Verified module flash capacity. Keep this in defaults so a fresh build does
+# not silently choose a different image header from the documented hardware.
+CONFIG_ESPTOOLPY_FLASHSIZE_2MB=y
+CONFIG_ESPTOOLPY_FLASHSIZE="2MB"
+
+# Both HP cores. HP0 runs USB, the console and the filesystem; HP1 runs the
+# model and nothing else.
+CONFIG_FREERTOS_UNICORE=n
+CONFIG_FREERTOS_NUMBER_OF_CORES=2
+
+CONFIG_ESP_TASK_WDT_INIT=y
+CONFIG_ESP_TASK_WDT_CHECK_IDLE_TASK_CPU0=y
+CONFIG_ESP_TASK_WDT_CHECK_IDLE_TASK_CPU1=y
+
+# The USB host core library and the usb_host_uac / usb_host_msc class drivers
+# come in through the component manager (main/idf_component.yml). The tested
+# audio interface's configuration descriptor exceeds the 256-byte default
+# control transfer buffer - enumeration fails with "Configuration descriptor
+# larger than control transfer max length" - so this is raised to the value the
+# espressif/usb_host_uac audio_player example uses.
+CONFIG_USB_HOST_CONTROL_TRANSFER_MAX_SIZE=2048
+
+# One isochronous packet (1 ms) per URB instead of the driver default of 3.
+# The UAC driver refuses to submit a write shorter than one URB, so this is
+# the quantum of the whole TX path: main/audio/uac_host.c derives
+# TX_CHUNK_MONO_BYTES and TX_BUFFER_THRESHOLD from it, taking the TX write
+# granularity from 3 ms to 1 ms. Trades dropout tolerance for latency, which
+# is the right side of the trade for a guitar amp modeler; watch `stat`
+# Output underrun after changing it.
+CONFIG_UAC_NUM_PACKETS_PER_URB=1
+
+# The console is USB Serial/JTAG on the Type-C port, which is a different
+# connector from the Type-A OTG port the audio interface and the USB stick use.
+CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y
+CONFIG_LOG_DEFAULT_LEVEL=2
+
+CONFIG_FREERTOS_SUPPORT_STATIC_ALLOCATION=y
+
+# PSRAM is deliberately OFF. The board has 8 MB of it, but nothing here would
+# use it: the weights are 23.7 KB and the state arenas are 220 KB, all of which
+# must be internal DRAM because PSRAM reads go through the D-Cache that HP0
+# shares. Leaving it enabled would boot-init and memtest 8 MB nothing reads.
+CONFIG_SPIRAM=n
+
+CONFIG_COMPILER_OPTIMIZATION_PERF=y
+
+# Explicit partition table rather than the implicit single-app default, so the
+# flash layout is visible in the repository. See partitions.csv.
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+
+# A USB flash drive reports 512-byte sectors. The default is 4096, which suits
+# FAT on internal flash and cannot mount a stick at all - f_mount fails and the
+# only visible symptom is a generic ESP_FAIL. Nothing here puts FAT on internal
+# flash (see partitions.csv), so 512 costs nothing.
+CONFIG_FATFS_SECTOR_512=y

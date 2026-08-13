@@ -1,0 +1,15 @@
+build/
+.cache/
+sdkconfig
+sdkconfig.old
+sdkconfig.*.bak
+managed_components/
+dependencies.lock
+__pycache__/
+*.pyc
+/_regen_check/
+/_comment_regen/
+/_build.log
+/_cmp_weights.py
+/_idf.ps1
+/PUBLISH_POLICY.md

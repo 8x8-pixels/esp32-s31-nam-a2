@@ -1,0 +1,21 @@
+# Flash layout. Identical to ESP-IDF's partitions_singleapp.csv, written out
+# explicitly so that what is where is visible here rather than inferred from a
+# Kconfig default.
+#
+# THERE IS NO STORAGE PARTITION, on purpose. The only filesystem this project
+# mounts is FAT on a USB stick, used for offline WAV rendering; nothing is
+# written to internal flash at runtime. (That is also why
+# CONFIG_FATFS_SECTOR_512=y in sdkconfig.defaults: 512-byte sectors are what a
+# USB flash drive reports.)
+#
+# NO OTA, so a single app partition and no otadata.
+#
+# THE MODEL WEIGHTS ARE IN THE APP, in .rodata, 23.7 KB of them. There is no
+# partition that changes at runtime and no external model import path. Replacing
+# the embedded model means running tools/nam_a2/export.py, rebuilding and
+# reflashing; `model load 0` recopies those embedded weights into DRAM.
+#
+# Name,   Type, SubType, Offset,  Size,  Flags
+nvs,      data, nvs,     0x9000,  0x6000,
+phy_init, data, phy,     0xf000,  0x1000,
+factory,  app,  factory, 0x10000, 1M,
