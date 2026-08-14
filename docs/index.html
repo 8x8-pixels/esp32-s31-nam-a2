@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111315">
+  <title>ESP32-S31 NAM A2 Full | Demo</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+      background: #111315;
+      color: #f3f4f5;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #111315; }
+    header, main, footer { width: min(1120px, calc(100% - 32px)); margin-inline: auto; }
+    header {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      border-bottom: 1px solid #303438;
+    }
+    .brand { color: #f3f4f5; font-weight: 700; text-decoration: none; }
+    .repo { color: #aeb6bd; text-decoration: none; }
+    .repo:hover { color: #ffffff; }
+    main { padding: 54px 0 68px; }
+    h1 { margin: 0; font-size: 4.6rem; line-height: 1.02; letter-spacing: 0; }
+    .lede { max-width: 720px; margin: 18px 0 34px; color: #bbc2c8; font-size: 1.08rem; line-height: 1.65; }
+    video {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #050607;
+      border: 1px solid #3a3f43;
+      border-radius: 6px;
+    }
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+      margin-top: 34px;
+      border-block: 1px solid #303438;
+    }
+    .fact { padding: 22px 18px; border-right: 1px solid #303438; }
+    .fact:last-child { border-right: 0; }
+    .fact strong, .fact span { display: block; }
+    .fact strong { margin-bottom: 5px; font-size: 1.2rem; }
+    .fact span { color: #929ba3; font-size: .88rem; }
+    footer { padding: 24px 0 38px; color: #818a92; border-top: 1px solid #303438; font-size: .88rem; }
+    @media (max-width: 680px) {
+      header { min-height: 62px; }
+      main { padding-top: 38px; }
+      h1 { font-size: 2.6rem; }
+      .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .fact:nth-child(2) { border-right: 0; }
+      .fact:nth-child(-n+2) { border-bottom: 1px solid #303438; }
+    }
+    @media (min-width: 681px) and (max-width: 900px) {
+      h1 { font-size: 3.6rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="./">ESP32-S31 NAM</a>
+    <a class="repo" href="https://github.com/8x8-pixels/esp32-s31-nam-a2">GitHub repository</a>
+  </header>
+  <main>
+    <h1>NAM A2 Full<br>on ESP32-S31</h1>
+    <p class="lede">Integer-only, real-time Neural Amp Modeler inference running on the ESP32-S31 SIMD unit.</p>
+    <video controls playsinline preload="metadata">
+      <source src="assets/nam-compare.mp4" type="video/mp4">
+      Your browser does not support MP4 video playback.
+    </video>
+    <section class="facts" aria-label="Runtime configuration">
+      <div class="fact"><strong>48 kHz</strong><span>Mono audio</span></div>
+      <div class="fact"><strong>32 samples</strong><span>Block size</span></div>
+      <div class="fact"><strong>23 layers</strong><span>A2 Full</span></div>
+      <div class="fact"><strong>INT16</strong><span>Fixed-point runtime</span></div>
+    </section>
+  </main>
+  <footer>ESP32-S31 NAM A2 Full &middot; MIT License</footer>
+</body>
+</html>

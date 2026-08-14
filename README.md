@@ -5,6 +5,8 @@ runs 48 kHz mono audio in 32-sample blocks, using S31 SIMD kernels on HP1 while
 HP0 handles USB and the console. The model is embedded in application rodata,
 then copied at boot to an internal-DRAM arena for deterministic access.
 
+[Watch the hardware demo](https://8x8-pixels.github.io/esp32-s31-nam-a2/)
+
 ## Status and requirements
 
 This project targets an ESP32-S31 engineering sample. It requires ESP-IDF
